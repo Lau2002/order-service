@@ -5,15 +5,13 @@ Each open item below has a matching issue with the full specification.
 
 ## Open
 
-- [ ] **Task 1 — implement the order discount calculation**
-      ([#1](https://gitlab.dell.com/Laura_Skorupski/order-service/-/issues/1))
+- [ ] **Task 1 — implement the order discount calculation** ([#1](../../issues/1))
       `VolumeDiscountPolicy.discountCentsFor(...)` throws `UnsupportedOperationException`.
       Volume tiers (5% / 10%), HALF_UP rounding, the `WORKSHOP10` coupon and the
       cap at subtotal are specified in the issue and in the README.
       Fails: `VolumeDiscountPolicyTest` (13), `OrderServiceTest` (3), `OrderControllerTest` (1).
 
-- [ ] **Task 2 — build order cancellation**
-      ([#2](https://gitlab.dell.com/Laura_Skorupski/order-service/-/issues/2))
+- [ ] **Task 2 — build order cancellation** ([#2](../../issues/2))
       No order status, no `POST /api/orders/{id}/cancel`. Nothing is stubbed out:
       the change spans the domain, service and API layers.
       Fails: `OrderCancellationTest` (4).
@@ -33,11 +31,11 @@ The two tasks are independent — `OrderCancellationTest` injects a no-op
 - [ ] Add a second `DiscountPolicy` implementation, selected by a Spring profile
 - [ ] Reject invalid/expired coupons with a `400` instead of silently ignoring them
 - [ ] Replace the in-memory repository with a real datastore
-- [ ] Add a CI pipeline (`.gitlab-ci.yml`) running `./mvnw verify`
+- [ ] Add a CI pipeline running `./mvnw verify`
 
 ## Working agreement for this workshop
 
-- Pick up an issue, branch off `main` (`git switch -c task-1-discounts`), open an MR
+- Pick up an issue, branch off `main` (`git switch -c task-1-discounts`), open an MR/PR
 - Do not modify the existing tests — they are the specification
 - Money is always integer cents (`long`); no `double`/`float` arithmetic
 - Definition of done: `./mvnw test` green (25/25)

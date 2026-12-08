@@ -48,8 +48,7 @@ src/main/java/com/workshop/orderservice/
 
 `./mvnw test` currently fails. There are two independent pieces of work; task 2
 does not depend on task 1. See [TODO.md](TODO.md) for the backlog, or the
-issues: [#1](https://gitlab.dell.com/Laura_Skorupski/order-service/-/issues/1),
-[#2](https://gitlab.dell.com/Laura_Skorupski/order-service/-/issues/2).
+issues: [#1](../../issues/1), [#2](../../issues/2).
 
 ### Task 1 — implement the discount calculation
 
