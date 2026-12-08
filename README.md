@@ -44,15 +44,21 @@ src/main/java/com/workshop/orderservice/
   service/      OrderService (subtotal -> discount -> total)
 ```
 
-## The open task
+## Open tasks
+
+`./mvnw test` currently fails. There are two independent pieces of work; task 2
+does not depend on task 1.
+
+### Task 1 — implement the discount calculation
 
 `VolumeDiscountPolicy.discountCentsFor(...)` throws
 `UnsupportedOperationException`. Because `OrderService` calls it on every order
-creation, `./mvnw test` fails with 17 errors out of 21 tests.
+creation, a large part of the suite errors out.
 
-**Goal: implement the discount rules so the whole suite is green.**
+**Goal: implement the discount rules so `VolumeDiscountPolicyTest`,
+`OrderServiceTest` and `OrderControllerTest` pass.**
 
-### Discount rules
+#### Discount rules
 
 1. Volume tier applied to the subtotal:
    - `subtotal >= 50000` cents -> 10%
@@ -66,9 +72,34 @@ creation, `./mvnw test` fails with 17 errors out of 21 tests.
 4. The total discount is capped at the subtotal, so the order total is never
    negative.
 
+### Task 2 — build order cancellation
+
+Orders have no lifecycle at all today: nothing tracks whether an order is still
+open, and there is no way to cancel one. `OrderCancellationTest` describes the
+expected behaviour and fails because the feature does not exist yet (the create
+response has no `status`, and `POST /api/orders/{id}/cancel` returns `404`).
+
+**Goal: design and implement the feature so `OrderCancellationTest` passes.**
+Nothing is stubbed out for you here — decide yourself what to add to the domain,
+service and API layers.
+
+Expected behaviour:
+
+1. Every order has a status; a freshly created order is `NEW`.
+2. `POST /api/orders/{id}/cancel` cancels the order and returns `200` with the
+   updated order (`status` = `CANCELLED`). The change must be visible on
+   subsequent `GET /api/orders/{id}` calls.
+3. Cancelling an order that is already `CANCELLED` returns `409 Conflict` with an
+   `{"error": "..."}` body.
+4. Cancelling an unknown id returns `404`.
+
+Hints: `ApiExceptionHandler` is where HTTP status codes are mapped,
+`OrderResponse` is what gets serialised, and `Order` is an immutable record — so
+"changing" an order means producing a new one and saving it.
+
 ### Definition of done
 
-- `./mvnw test` passes (21/21)
+- `./mvnw test` passes (25/25)
 - No changes to the existing tests
 - Money stays in integer cents; no `double`/`float` arithmetic
 
